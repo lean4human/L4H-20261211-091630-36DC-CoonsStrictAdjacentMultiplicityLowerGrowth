@@ -24,6 +24,30 @@
           "value": "此问检验在固定基数下，把每个幂的允许重数增加一，是否总会严格提高分拆计数的对数增长下指数。"
         }
       },
+      "review": {
+        "boundary_cases": "The binary radix with bound one is included by the explicit range of the final question. Counts are defined at zero and one. Both inputs are below every logarithmic tail.",
+        "correspondence": {
+          "conclusion": "At each admissible pair, the lower logarithmic exponent for the given bound is strictly less than the lower exponent for the next bound at the same radix.",
+          "correspondence": "The Lean target takes the extended real supremum of the natural tail infima and uses strict order at the adjacent multiplicity bounds.",
+          "definitions": "The first two sections specify bounded digits at each radix power. The product before equation one gives the weight associated with each index.",
+          "hypotheses": "The natural radix is at least two. The natural multiplicity bound is at least the radix minus one. Each logarithmic tail starts at a natural threshold of at least two.",
+          "reviewer": "site-review-eLICcM0y3-okFCu3BPAAnAQM0h4UB-Zc-BRN909r70s",
+          "scope": "This formalizes the final independent question on printed page seven. The earlier displayed comparison concerns upper exponents. Theorem One concerns the threshold for at least linear minimum growth.",
+          "source_statement": "The last question in Section Three asks about the limit inferiors immediately after the adjacent bound comparison for the limit superiors."
+        },
+        "dependencies": "The target uses Mathlib finite support, natural cardinality, real logarithms and the extended real order. It defines the count and exponent locally.",
+        "domains": "Radices, multiplicity bounds, digits, input indices and tail thresholds are natural numbers. The logarithmic ratio is real and the tail extrema are extended real.",
+        "evidence": {
+          "audit_sha256": "cf828a6be41eb7bcef632edd890173c19436a8b208b58f5414312daf4230a533",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ec9701db2b344f071cc77ae09b110a90d95325ef3e20408277bca16d6f04714c"
+        },
+        "nonvacuity": "Ordinary radix expansion supplies at least one admissible digit function for every natural input. Every admissible tail contains its own threshold. The smallest tail threshold is two.",
+        "preparer": "site-publication-e301663b938e2f6d0220cef9246996ec3bb04893",
+        "reviewer": "site-review-eLICcM0y3-okFCu3BPAAnAQM0h4UB-Zc-BRN909r70s",
+        "source_sha256": "49e3b8d337d0d59abe2c155bbf63844084491b4f96372ec1a479cd5e496ef861",
+        "target_digest": "8f9aca2844d370fef567827c5889f6e7644c492e59493b5bb54e927962f79b20"
+      },
       "source": {
         "authors": [
           "Michael Coons"
@@ -34,7 +58,7 @@
         "revision": "e301663b938e2f6d0220cef9246996ec3bb04893",
         "sha256": "49e3b8d337d0d59abe2c155bbf63844084491b4f96372ec1a479cd5e496ef861"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f9aca2844d370fef567827c5889f6e7644c492e59493b5bb54e927962f79b20"
     }
   }

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\ell$ and $k$ be natural numbers with $\\ell\\ge2$ and $k\\ge\\ell-1$. For each $n\\in\\mathbb N$, let $b_{k,\\ell}(n)$ be the number of finitely supported sequences $(a_i)_{i\\ge0}$ of natural numbers with $a_i\\le k$ for every $i$ and $\\sum_{i\\ge0}a_i\\ell^i=n$. Each sequence counts once.",
+      "id": "partition-count",
+      "lean_fragment": "  let weight (ell : ℕ) (a : ℕ →₀ ℕ) : ℕ := a.sum (fun i d => d * ell ^ i)\n  let partitions (k ell n : ℕ) := {a : ℕ →₀ ℕ // (∀ i, a i ≤ k) ∧ weight ell a = n}\n  let count (k ell n : ℕ) : ℕ := Nat.card (partitions k ell n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ordinary base expansions give $b_{k,\\ell}(n)\\ge1$ in the stated range. The logarithms are real natural logarithms, evaluated only at inputs $n\\ge2$ in the tails. The infima and supremum are taken in the extended real numbers. The stated range includes the binary radix with multiplicity bound one.",
+      "id": "log-readout-and-tails",
+      "lean_fragment": "  let readout (k ell n : ℕ) : ℝ := Real.log (count k ell n) / Real.log n\n  let lowerExponent (k ell : ℕ) : EReal :=\n    ⨆ (N : ℕ) (_ : 2 ≤ N), ⨅ (n : ℕ) (_ : N ≤ n), (readout k ell n : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the lower growth exponent using every natural input in each tail.\n\n$$\nL(k,\\ell)=\\liminf_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb N}}\\frac{\\log b_{k,\\ell}(n)}{\\log n}\n=\\sup_{\\substack{N\\in\\mathbb N\\\\N\\ge2}}\\ \\inf_{\\substack{n\\in\\mathbb N\\\\n\\ge N}}\n\\frac{\\log b_{k,\\ell}(n)}{\\log n}.\n$$",
+      "id": "lower-exponent",
+      "lean_fragment": "  let readout (k ell n : ℕ) : ℝ := Real.log (count k ell n) / Real.log n\n  let lowerExponent (k ell : ℕ) : EReal :=\n    ⨆ (N : ℕ) (_ : 2 ≤ N), ⨅ (n : ℕ) (_ : N ≤ n), (readout k ell n : EReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following strict inequality hold for every natural radix $\\ell\\ge2$ and every natural bound $k\\ge\\ell-1$?\n\n$$\nL(k,\\ell)<L(k+1,\\ell) \\,?\n$$",
+      "id": "strict-adjacent-comparison",
+      "lean_fragment": "  ∀ ell : ℕ, 2 ≤ ell → ∀ k : ℕ, ell - 1 ≤ k →\n    lowerExponent k ell < lowerExponent (k + 1) ell",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e301663b938e2f6d0220cef9246996ec3bb04893",
+  "reading": {
+    "en": {
+      "contribution": "This formalization counts bounded multiplicity partitions and gives the lower growth exponent by taking the supremum of the infima over all natural tails.",
+      "credit": "Michael Coons posed this lower limit question in the final paragraph of the Further remarks section of his preprint on the Calkin and Wilf partition problems.",
+      "motivation": "Allowing each radix power one more copy can increase individual partition counts. Coons asks whether the lower logarithmic growth exponent must also increase strictly.",
+      "statement": "Let $\\ell$ and $k$ be natural numbers with $\\ell\\ge2$ and $k\\ge\\ell-1$. For each $n\\in\\mathbb N$, let $b_{k,\\ell}(n)$ be the number of finitely supported sequences $(a_i)_{i\\ge0}$ of natural numbers with $a_i\\le k$ for every $i$ and $\\sum_{i\\ge0}a_i\\ell^i=n$. Each sequence counts once.\n\nDefine the lower growth exponent using every natural input in each tail.\n\n$$\nL(k,\\ell)=\\liminf_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb N}}\\frac{\\log b_{k,\\ell}(n)}{\\log n}\n=\\sup_{\\substack{N\\in\\mathbb N\\\\N\\ge2}}\\ \\inf_{\\substack{n\\in\\mathbb N\\\\n\\ge N}}\n\\frac{\\log b_{k,\\ell}(n)}{\\log n}.\n$$\n\nDoes the following strict inequality hold for every natural radix $\\ell\\ge2$ and every natural bound $k\\ge\\ell-1$?\n\n$$\nL(k,\\ell)<L(k+1,\\ell) \\,?\n$$",
+      "title": "Do lower growth exponents of radix partitions strictly increase with the multiplicity bound?"
+    },
+    "zh": {
+      "contribution": "形式化逐一计数满足重数限制的分拆，并在扩展实数中先取每个自然数尾段的下确界，再取所有这些下确界的上确界。",
+      "credit": "Michael Coons 在关于 Calkin 和 Wilf 分拆问题的预印本第三节结语中提出了这项下极限追问。",
+      "motivation": "提高每个基数幂的允许重数可以增加单个整数的分拆数。Coons 追问这是否一定会严格提高分拆计数的对数增长下指数。",
+      "statement": "设 $\\ell$ 和 $k$ 为自然数，满足 $\\ell\\ge2$ 且 $k\\ge\\ell-1$。对每个 $n\\in\\mathbb N$，令 $b_{k,\\ell}(n)$ 为所有具有有限支撑、对每个 $i$ 满足 $a_i\\le k$，且 $\\sum_{i\\ge0}a_i\\ell^i=n$ 的自然数序列 $(a_i)_{i\\ge0}$ 的个数。每个序列只计一次。\n\n用每个尾段中的全部自然数输入定义下增长指数。\n\n$$\nL(k,\\ell)=\\liminf_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb N}}\\frac{\\log b_{k,\\ell}(n)}{\\log n}\n=\\sup_{\\substack{N\\in\\mathbb N\\\\N\\ge2}}\\ \\inf_{\\substack{n\\in\\mathbb N\\\\n\\ge N}}\n\\frac{\\log b_{k,\\ell}(n)}{\\log n}.\n$$\n\n对每个自然数基数 $\\ell\\ge2$ 及每个自然数重数上限 $k\\ge\\ell-1$，下列严格不等式是否成立？\n\n$$\nL(k,\\ell)<L(k+1,\\ell) \\,?\n$$",
+      "title": "基数幂分拆的下增长指数是否随重数上限严格递增？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-091630-36DC-CoonsStrictAdjacentMultiplicityLowerGrowth",
+  "review_scope": {
+    "boundary_cases": "The binary radix with bound one is included by the explicit range of the final question. Counts are defined at zero and one. Both inputs are below every logarithmic tail.",
+    "correspondence": {
+      "conclusion": "At each admissible pair, the lower logarithmic exponent for the given bound is strictly less than the lower exponent for the next bound at the same radix.",
+      "correspondence": "The Lean target takes the extended real supremum of the natural tail infima and uses strict order at the adjacent multiplicity bounds.",
+      "definitions": "The first two sections specify bounded digits at each radix power. The product before equation one gives the weight associated with each index.",
+      "hypotheses": "The natural radix is at least two. The natural multiplicity bound is at least the radix minus one. Each logarithmic tail starts at a natural threshold of at least two.",
+      "reviewer": "site-review-eLICcM0y3-okFCu3BPAAnAQM0h4UB-Zc-BRN909r70s",
+      "scope": "This formalizes the final independent question on printed page seven. The earlier displayed comparison concerns upper exponents. Theorem One concerns the threshold for at least linear minimum growth.",
+      "source_statement": "The last question in Section Three asks about the limit inferiors immediately after the adjacent bound comparison for the limit superiors."
+    },
+    "dependencies": "The target uses Mathlib finite support, natural cardinality, real logarithms and the extended real order. It defines the count and exponent locally.",
+    "domains": "Radices, multiplicity bounds, digits, input indices and tail thresholds are natural numbers. The logarithmic ratio is real and the tail extrema are extended real.",
+    "nonvacuity": "Ordinary radix expansion supplies at least one admissible digit function for every natural input. Every admissible tail contains its own threshold. The smallest tail threshold is two.",
+    "preparer": "site-publication-e301663b938e2f6d0220cef9246996ec3bb04893",
+    "reviewer": "site-review-eLICcM0y3-okFCu3BPAAnAQM0h4UB-Zc-BRN909r70s",
+    "source_sha256": "49e3b8d337d0d59abe2c155bbf63844084491b4f96372ec1a479cd5e496ef861",
+    "target_digest": "8f9aca2844d370fef567827c5889f6e7644c492e59493b5bb54e927962f79b20"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Coons"
+    ],
+    "locator": "Section Three, Further remarks, printed page seven, the final sentence before the acknowledgements, immediately after the strict comparison of upper growth exponents.",
+    "path": "README.md",
+    "prior_credit": "Michael Coons posed the question as a follow-up to his comparison of the upper growth exponents.",
+    "revision": "e301663b938e2f6d0220cef9246996ec3bb04893",
+    "sha256": "49e3b8d337d0d59abe2c155bbf63844084491b4f96372ec1a479cd5e496ef861"
+  },
+  "source_digest": "49e3b8d337d0d59abe2c155bbf63844084491b4f96372ec1a479cd5e496ef861",
+  "sources": {
+    "README.md": {
+      "sha256": "49e3b8d337d0d59abe2c155bbf63844084491b4f96372ec1a479cd5e496ef861"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let weight (ell : ℕ) (a : ℕ →₀ ℕ) : ℕ := a.sum (fun i d => d * ell ^ i)\n  let partitions (k ell n : ℕ) := {a : ℕ →₀ ℕ // (∀ i, a i ≤ k) ∧ weight ell a = n}\n  let count (k ell n : ℕ) : ℕ := Nat.card (partitions k ell n)\n  let readout (k ell n : ℕ) : ℝ := Real.log (count k ell n) / Real.log n\n  let lowerExponent (k ell : ℕ) : EReal :=\n    ⨆ (N : ℕ) (_ : 2 ≤ N), ⨅ (n : ℕ) (_ : N ≤ n), (readout k ell n : EReal)\n  ∀ ell : ℕ, 2 ≤ ell → ∀ k : ℕ, ell - 1 ≤ k →\n    lowerExponent k ell < lowerExponent (k + 1) ell\n",
+    "state": "preparing",
+    "target_digest": "8f9aca2844d370fef567827c5889f6e7644c492e59493b5bb54e927962f79b20"
+  },
+  "target_id": "proposition"
+}
