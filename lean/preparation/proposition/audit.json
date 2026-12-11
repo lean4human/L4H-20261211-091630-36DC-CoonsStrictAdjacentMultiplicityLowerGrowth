@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero padding leaves the same finitely supported function. For input zero the only function in the stated radix range has all digits zero.",
+      "clause": "partition-count",
+      "conclusion": "The finite subtype cardinality gives the coefficient count specified by the product at the start of Section Two.",
+      "definitions": "Finite support counts each digit function once. The weight multiplies each digit by the matching radix power and adds the nonzero terms. Nat.card counts the resulting subtype.",
+      "dependencies": "Mathlib supplies finitely supported functions and natural cardinality. The count is defined within the proposition.",
+      "hypotheses": "Each digit lies between zero and the inclusive bound. Its weighted sum must equal the specified natural input.",
+      "nonvacuity": "Each nonzero digit has weight at least its corresponding radix power, so the indices and digits are bounded for a fixed input. Ordinary radix expansion supplies an element.",
+      "quantifiers": "For every natural input and digit index, the carrier consists of functions from natural indices to natural digits.",
+      "scope_and_credit": "Coons gives the partition count in Section One. The product in Section Two fixes the exponent index in the printed general term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inputs zero and one still have a partition count and are outside the logarithmic tails. At the binary endpoint the ordinary binary expansion is available.",
+      "clause": "log-readout-and-tails",
+      "conclusion": "In the stated parameter range both logarithms have positive arguments and the denominator is positive. Each real ratio is then embedded in the extended reals.",
+      "definitions": "The numerator is the natural logarithm of the partition count cast to the reals. The denominator is the natural logarithm of the input cast to the reals.",
+      "dependencies": "Mathlib provides the real natural logarithm and the order preserving coercion into the extended reals.",
+      "hypotheses": "The outer index is a natural threshold of at least two. The inner input is a natural number at least that threshold.",
+      "nonvacuity": "Ordinary radix digits meet the stated multiplicity bound, giving a positive count. In each allowed tail the input equal to the threshold is present.",
+      "quantifiers": "The real logarithmic ratio is evaluated on all natural inputs at or above each allowed threshold.",
+      "scope_and_credit": "The logarithmic ratio appears in the comparison that immediately precedes the question about limit inferiors on page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold two and each threshold equal to an input are included. Extended real endpoints are permitted by the definition.",
+      "clause": "lower-exponent",
+      "conclusion": "Taking the supremum after the tail infimum gives the exact lower growth exponent for the selected radix and bound.",
+      "definitions": "The extended real supremum of the extended real tail infima defines the lower limit of the real logarithmic ratios.",
+      "dependencies": "The construction only requires the extended real complete lattice and the local logarithmic readout.",
+      "hypotheses": "The constraint on tail thresholds starts them at two. Each inner index satisfies the lower bound given by the chosen threshold.",
+      "nonvacuity": "There is an allowed threshold at two, and each tail contains its initial input, so the relevant collections of values are nonempty.",
+      "quantifiers": "Every natural threshold at least two is used. For each threshold the infimum ranges over every natural input at least that threshold.",
+      "scope_and_credit": "Coons asks for the lower limits in the final sentence of Section Three. The tail formula spells out that limit convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At radix two the allowed pair of bounds starts at one and two, as prescribed by the range adjoining the final question.",
+      "clause": "strict-adjacent-comparison",
+      "conclusion": "Lean uses strict less than from the original bound to the next bound at fixed radix, with the lower exponent evaluated on both sides.",
+      "definitions": "The two terms use the same local lower exponent function and the same radix. The right side uses the next multiplicity bound.",
+      "dependencies": "The conclusion uses the local definition of lower exponent and the strict order on extended real numbers.",
+      "hypotheses": "The left bound meets the lower bound from the question. Increasing it by one keeps the right bound in the same admissible range.",
+      "nonvacuity": "The binary case meets the quantified hypotheses. Ordinary radix expansion gives a positive count for both adjacent bounds throughout the natural tails.",
+      "quantifiers": "The proposition quantifies every natural radix at least two and every natural bound at least the radix minus one.",
+      "scope_and_credit": "Coons independently asks about lower limits on printed page seven, carrying over the adjacent comparison. The fixed Trureturing declaration concerns upper limits.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ec9701db2b344f071cc77ae09b110a90d95325ef3e20408277bca16d6f04714c",
+  "repository": "lean4human/L4H-20261211-091630-36DC-CoonsStrictAdjacentMultiplicityLowerGrowth",
+  "reviewer_operation": "site-review-eLICcM0y3-okFCu3BPAAnAQM0h4UB-Zc-BRN909r70s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One and the product before equation one in Section Two fix the partition count. The final paragraph on page seven gives the logarithmic ratio, the adjacent bounds, the strict direction and the range, then explicitly asks about the lower limits. The anchors cover the finite digit carrier and its cardinality, the natural tail and logarithm domain, the order of the extended real extrema, and the whole universally quantified comparison. The endpoint at radix two follows the final range. Coons gives no complete answer to this precise question in this version.",
+  "source_digest": "49e3b8d337d0d59abe2c155bbf63844084491b4f96372ec1a479cd5e496ef861",
+  "target_id": "proposition"
+}
