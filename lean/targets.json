@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-091630-36DC-CoonsStrictAdjacentMultiplicityLowerGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\ell$ and $k$ be natural numbers with $\\ell\\ge2$ and $k\\ge\\ell-1$. For each $n\\in\\mathbb N$, let $b_{k,\\ell}(n)$ be the number of finitely supported sequences $(a_i)_{i\\ge0}$ of natural numbers with $a_i\\le k$ for every $i$ and $\\sum_{i\\ge0}a_i\\ell^i=n$. Each sequence counts once.\n\nDefine the lower growth exponent using every natural input in each tail.\n\n$$\nL(k,\\ell)=\\liminf_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb N}}\\frac{\\log b_{k,\\ell}(n)}{\\log n}\n=\\sup_{\\substack{N\\in\\mathbb N\\\\N\\ge2}}\\ \\inf_{\\substack{n\\in\\mathbb N\\\\n\\ge N}}\n\\frac{\\log b_{k,\\ell}(n)}{\\log n}.\n$$\n\nDoes the following strict inequality hold for every natural radix $\\ell\\ge2$ and every natural bound $k\\ge\\ell-1$?\n\n$$\nL(k,\\ell)<L(k+1,\\ell) \\,?\n$$",
+          "title": "Do lower growth exponents of radix partitions strictly increase with the multiplicity bound?",
+          "value": "The question asks whether allowing one more copy of each power always raises the lower logarithmic growth exponent of the partition count at a fixed radix."
+        },
+        "zh": {
+          "statement": "设 $\\ell$ 和 $k$ 为自然数，满足 $\\ell\\ge2$ 且 $k\\ge\\ell-1$。对每个 $n\\in\\mathbb N$，令 $b_{k,\\ell}(n)$ 为所有具有有限支撑、对每个 $i$ 满足 $a_i\\le k$，且 $\\sum_{i\\ge0}a_i\\ell^i=n$ 的自然数序列 $(a_i)_{i\\ge0}$ 的个数。每个序列只计一次。\n\n用每个尾段中的全部自然数输入定义下增长指数。\n\n$$\nL(k,\\ell)=\\liminf_{\\substack{n\\to\\infty\\\\ n\\in\\mathbb N}}\\frac{\\log b_{k,\\ell}(n)}{\\log n}\n=\\sup_{\\substack{N\\in\\mathbb N\\\\N\\ge2}}\\ \\inf_{\\substack{n\\in\\mathbb N\\\\n\\ge N}}\n\\frac{\\log b_{k,\\ell}(n)}{\\log n}.\n$$\n\n对每个自然数基数 $\\ell\\ge2$ 及每个自然数重数上限 $k\\ge\\ell-1$，下列严格不等式是否成立？\n\n$$\nL(k,\\ell)<L(k+1,\\ell) \\,?\n$$",
+          "title": "基数幂分拆的下增长指数是否随重数上限严格递增？",
+          "value": "此问检验在固定基数下，把每个幂的允许重数增加一，是否总会严格提高分拆计数的对数增长下指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael Coons"
+        ],
+        "locator": "Section Three, Further remarks, printed page seven, the final sentence before the acknowledgements, immediately after the strict comparison of upper growth exponents.",
+        "path": "README.md",
+        "prior_credit": "Michael Coons posed the question as a follow-up to his comparison of the upper growth exponents.",
+        "revision": "e301663b938e2f6d0220cef9246996ec3bb04893",
+        "sha256": "49e3b8d337d0d59abe2c155bbf63844084491b4f96372ec1a479cd5e496ef861"
+      },
+      "state": "preparing",
+      "target_digest": "8f9aca2844d370fef567827c5889f6e7644c492e59493b5bb54e927962f79b20"
+    }
+  }
 }
